@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffb6c1; /* rosa */
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 15%;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* corações */
+.heart {
+    position: fixed;
+    color: white;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Eu Te Amo ❤️</h1>
+
+    <!-- mantém seu texto -->
+    <p>Seu texto continua aqui normalmente...</p>
+
+    <!-- mantém seu botão -->
+    <button onclick="tocarMusica()">Tocar música 🎶</button>
+</div>
+
+<!-- mantém sua música -->
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function tocarMusica() {
+    document.getElementById("musica").play();
+}
+
+/* corações simples */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 400);
+</script>
+
+</body>
+</html>
